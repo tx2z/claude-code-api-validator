@@ -55,6 +55,27 @@ your-project/
 echo "api-reports/" >> .gitignore
 ```
 
+## Optional: Optimize for Your Tech Stack
+
+After installation, you can optimize the API validator for your specific codebase. This improves validation accuracy by focusing on your API framework's conventions and patterns.
+
+Run this prompt in Claude Code:
+
+```
+I just installed the api-validator command in .claude/. Please:
+
+1. Analyze my codebase to detect my API stack (framework, API style, authentication method, database)
+2. Read the command files in .claude/commands/api-validator.md and .claude/api/agents/
+3. Optimize each validation agent by:
+   - Removing checks for API styles I don't use (REST vs GraphQL)
+   - Adding validation rules specific to my framework (NestJS decorators, FastAPI patterns, etc.)
+   - Configuring security checks based on my auth implementation
+   - Adjusting performance checks based on my ORM/database
+4. Keep the agent structure, validation categories, and output format unchanged
+
+Show me what you'll change before applying.
+```
+
 ## Usage
 
 In Claude Code, run the API validation command:
