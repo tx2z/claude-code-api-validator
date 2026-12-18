@@ -1,10 +1,6 @@
----
-description: "[Internal] API security agent - use /api-validator instead"
-disable-model-invocation: true
-allowed-tools: Read, Glob, Grep
----
-
 # API Security Agent (API04)
+
+Read-only: use Read, Glob, Grep only.
 
 Validate API security implementations for:
 - Authentication implementation

@@ -1,6 +1,6 @@
 # Claude Code API Validator
 
-A comprehensive API validation command for [Claude Code](https://claude.ai/claude-code) that validates APIs against industry best practices using specialized AI agents.
+A comprehensive API validation plugin for [Claude Code](https://claude.ai/claude-code) that validates APIs against industry best practices using specialized AI agents.
 
 ## Features
 
@@ -19,66 +19,36 @@ A comprehensive API validation command for [Claude Code](https://claude.ai/claud
 
 ## Installation
 
-1. Clone or download this repository
-2. Copy the folders to your project's `.claude/` directory:
+### A. As a plugin
+
+```
+/plugin marketplace add tx2z/claude-code-api-validator
+/plugin install api-validator@claude-code-api-validator
+```
+
+The skill is invoked as `/api-validator:api-validator`. It is also in the tx2z/claude-code-commands marketplace as `api-validator@claude-code-commands`.
+
+### B. Manual copy
 
 ```bash
-# From your project root
-cp -r path/to/claude-code-api-validator/commands .claude/
-cp -r path/to/claude-code-api-validator/api .claude/
+git clone https://github.com/tx2z/claude-code-api-validator
+mkdir -p /path/to/project/.claude/skills
+cp -R claude-code-api-validator/skills/api-validator /path/to/project/.claude/skills/
 ```
 
-Your project structure should look like:
-```
-your-project/
-├── .claude/
-│   ├── commands/
-│   │   └── api-validator.md
-│   └── api/
-│       ├── agents/
-│       │   ├── rest-practices.md
-│       │   ├── graphql-practices.md
-│       │   ├── openapi-spec.md
-│       │   ├── api-security.md
-│       │   ├── api-performance.md
-│       │   ├── api-consistency.md
-│       │   └── api-versioning.md
-│       └── templates/
-│           └── api-validation-report.md
-├── src/
-└── ...
-```
+The skill is then invoked as `/api-validator`.
 
-3. (Optional) Add `api-reports/` to your `.gitignore`:
+Optionally add `api-reports/` to your `.gitignore`:
 
 ```bash
 echo "api-reports/" >> .gitignore
 ```
 
-## Optional: Optimize for Your Tech Stack
-
-After installation, you can optimize the API validator for your specific codebase. This improves validation accuracy by focusing on your API framework's conventions and patterns.
-
-Run this prompt in Claude Code:
-
-```
-I just installed the api-validator command in .claude/. Please:
-
-1. Analyze my codebase to detect my API stack (framework, API style, authentication method, database)
-2. Read the command files in .claude/commands/api-validator.md and .claude/api/agents/
-3. Optimize each validation agent by:
-   - Removing checks for API styles I don't use (REST vs GraphQL)
-   - Adding validation rules specific to my framework (NestJS decorators, FastAPI patterns, etc.)
-   - Configuring security checks based on my auth implementation
-   - Adjusting performance checks based on my ORM/database
-4. Keep the agent structure, validation categories, and output format unchanged
-
-Show me what you'll change before applying.
-```
-
 ## Usage
 
-In Claude Code, run the API validation command:
+Installed as a plugin, the command is `/api-validator:api-validator`; with the manual copy it is `/api-validator`. The examples below use the short form.
+
+In Claude Code, run the skill (`/api-validator:api-validator` as a plugin, `/api-validator` after a manual copy):
 
 ```
 /api-validator
@@ -243,11 +213,11 @@ Reports are saved to `api-reports/YYYY-MM-DD-HHmm-validation.md` with:
 
 ## Customization
 
-To adapt for your specific needs:
+To customise, use the manual copy and edit `.claude/skills/api-validator/...` in your project (a plugin install is overwritten on update).
 
-1. **Tech stack detection** - Modify Step 1 in `api-validator.md`
-2. **Agent behavior** - Edit individual agents in `api/agents/`
-3. **Report format** - Modify `api/templates/api-validation-report.md`
+1. **Tech stack detection** - Modify Step 1 in `skills/api-validator/SKILL.md`
+2. **Agent behavior** - Edit individual agents in `skills/api-validator/agents/`
+3. **Report format** - Modify `skills/api-validator/templates/api-validation-report.md`
 4. **Severity thresholds** - Adjust in agent files
 
 ## Contributing

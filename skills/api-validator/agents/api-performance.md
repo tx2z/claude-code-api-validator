@@ -1,10 +1,6 @@
----
-description: "[Internal] API performance agent - use /api-validator instead"
-disable-model-invocation: true
-allowed-tools: Read, Glob, Grep
----
-
 # API Performance Agent (API05)
+
+Read-only: use Read, Glob, Grep only.
 
 Validate API performance implementations for:
 - Response payload size

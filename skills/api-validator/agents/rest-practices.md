@@ -1,10 +1,6 @@
----
-description: "[Internal] REST best practices agent - use /api-validator instead"
-disable-model-invocation: true
-allowed-tools: Read, Glob, Grep
----
-
 # REST Best Practices Agent (API01)
+
+Read-only: use Read, Glob, Grep only.
 
 Validate REST API implementations against industry best practices for:
 - HTTP methods usage
