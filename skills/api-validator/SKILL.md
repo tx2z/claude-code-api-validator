@@ -1,7 +1,9 @@
 ---
-description: Run comprehensive API validation against best practices with specialized agents (project)
-allowed-tools: Bash(ls:*), Bash(cat:*), Bash(find:*), Read, Glob, Grep, Edit, Write, Task, AskUserQuestion, WebSearch
+name: api-validator
+description: Run comprehensive API validation against best practices with specialized agents
 argument-hint: "[scope: full|rest|graphql|openapi|security|performance|versioning|consistency]"
+allowed-tools: Read Glob Grep Edit Write Agent AskUserQuestion WebSearch Bash(ls *) Bash(cat *) Bash(find *)
+disable-model-invocation: true
 ---
 
 # API Validator
@@ -112,44 +114,44 @@ Use `AskUserQuestion` to confirm or get corrections.
 
 ## Step 2: Run Validation Agents
 
-Based on scope, spawn Task agents for each validation domain.
+Based on scope, spawn one `Agent` per validation domain. Tell each spawned agent to read its prompt file at the path given below before it starts, and pass it the detected stack.
 
 ### Full Validation Agents (run sequentially)
 
 #### Agent 1: REST Best Practices (API01)
-- Read: `.claude/api/agents/rest-practices.md`
+- Read: `${CLAUDE_SKILL_DIR}/agents/rest-practices.md`
 - Prompt: Include detected framework, validate REST patterns
 - Coverage: HTTP methods, resource naming, status codes, pagination, HATEOAS
 
 #### Agent 2: GraphQL Best Practices (API02)
 - Condition: Run if GraphQL detected or scope includes graphql
-- Read: `.claude/api/agents/graphql-practices.md`
+- Read: `${CLAUDE_SKILL_DIR}/agents/graphql-practices.md`
 - Prompt: Include GraphQL library, validate schema and patterns
 - Coverage: Schema design, N+1 queries, complexity, mutations
 
 #### Agent 3: OpenAPI/Swagger (API03)
 - Condition: Run if OpenAPI spec detected or scope includes openapi
-- Read: `.claude/api/agents/openapi-spec.md`
+- Read: `${CLAUDE_SKILL_DIR}/agents/openapi-spec.md`
 - Prompt: Validate specification completeness and quality
 - Coverage: Spec completeness, schemas, examples, security definitions
 
 #### Agent 4: API Security (API04)
-- Read: `.claude/api/agents/api-security.md`
+- Read: `${CLAUDE_SKILL_DIR}/agents/api-security.md`
 - Prompt: Include auth patterns detected, validate security
 - Coverage: Authentication, authorization, rate limiting, input validation
 
 #### Agent 5: Performance (API05)
-- Read: `.claude/api/agents/api-performance.md`
+- Read: `${CLAUDE_SKILL_DIR}/agents/api-performance.md`
 - Prompt: Analyze caching, compression, query efficiency
 - Coverage: Caching headers, compression, N+1 queries, payload size
 
 #### Agent 6: Consistency (API06)
-- Read: `.claude/api/agents/api-consistency.md`
+- Read: `${CLAUDE_SKILL_DIR}/agents/api-consistency.md`
 - Prompt: Check naming patterns and structure consistency
 - Coverage: Naming conventions, response structure, error formats
 
 #### Agent 7: Versioning (API07)
-- Read: `.claude/api/agents/api-versioning.md`
+- Read: `${CLAUDE_SKILL_DIR}/agents/api-versioning.md`
 - Prompt: Validate versioning strategy and compatibility
 - Coverage: Version strategy, deprecation, backward compatibility
 
@@ -212,7 +214,7 @@ Minimum score: 0
 
 Create report at: `api-reports/YYYY-MM-DD-HHmm-validation.md`
 
-Use the template from `.claude/api/templates/api-validation-report.md`
+Use the template from `${CLAUDE_SKILL_DIR}/templates/api-validation-report.md`
 
 Report structure:
 1. **API Health Score** - Overall score and rating
@@ -288,7 +290,7 @@ If user confirms, for each Critical/High finding:
 
 ## Customization Points
 
-To adapt for other projects, modify:
+To adapt it, install it with the manual copy (a plugin install is overwritten on update) and modify:
 
 1. **Tech stack detection** (Step 1) - Add patterns for your frameworks
 2. **Agent prompts** (Step 2) - Customize for your tech stack

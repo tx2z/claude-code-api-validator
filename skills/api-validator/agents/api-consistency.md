@@ -1,10 +1,6 @@
----
-description: "[Internal] API consistency agent - use /api-validator instead"
-disable-model-invocation: true
-allowed-tools: Read, Glob, Grep
----
-
 # API Consistency Agent (API06)
+
+Read-only: use Read, Glob, Grep only.
 
 Validate API consistency patterns for:
 - Naming patterns across endpoints

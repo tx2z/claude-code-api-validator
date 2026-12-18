@@ -1,10 +1,6 @@
----
-description: "[Internal] OpenAPI/Swagger spec agent - use /api-validator instead"
-disable-model-invocation: true
-allowed-tools: Read, Glob, Grep
----
-
 # OpenAPI/Swagger Specification Agent (API03)
+
+Read-only: use Read, Glob, Grep only.
 
 Validate OpenAPI/Swagger specifications for:
 - Spec completeness

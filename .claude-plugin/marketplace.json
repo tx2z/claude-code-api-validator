@@ -1,0 +1,14 @@
+{
+  "name": "claude-code-api-validator",
+  "description": "Validates an API against industry best practices with specialized agents and writes a scored report.",
+  "owner": {
+    "name": "Jesús Pérez Paz"
+  },
+  "plugins": [
+    {
+      "name": "api-validator",
+      "source": "./",
+      "description": "Validates an API against industry best practices with specialized agents and writes a scored report."
+    }
+  ]
+}

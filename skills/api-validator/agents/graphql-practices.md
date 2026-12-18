@@ -1,10 +1,6 @@
----
-description: "[Internal] GraphQL best practices agent - use /api-validator instead"
-disable-model-invocation: true
-allowed-tools: Read, Glob, Grep
----
-
 # GraphQL Best Practices Agent (API02)
+
+Read-only: use Read, Glob, Grep only.
 
 Validate GraphQL API implementations against best practices for:
 - Schema design

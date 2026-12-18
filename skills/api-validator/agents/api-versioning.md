@@ -1,10 +1,6 @@
----
-description: "[Internal] API versioning agent - use /api-validator instead"
-disable-model-invocation: true
-allowed-tools: Read, Glob, Grep
----
-
 # API Versioning Agent (API07)
+
+Read-only: use Read, Glob, Grep only.
 
 Validate API versioning implementations for:
 - Version strategy (URL, header, query)
